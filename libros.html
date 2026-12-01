@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -35,19 +34,19 @@
             <nav class="main-nav">
 
                 <ul>
-                    <li><a href="Ej4.html">Inicio</a></li>
 
                     <li>
-                        <a href="libros.html" class="active">
-                            Libros
-                        </a>
+                        <a href="index.html">Inicio</a>
                     </li>
 
                     <li>
-                        <a href="#" id="cerrarSesion">
-                            Cerrar sesión
-                        </a>
+                        <a href="libros.html" class="active">Libros</a>
                     </li>
+
+                    <li>
+                        <a href="#" id="cerrarSesion">Cerrar sesión</a>
+                    </li>
+
                 </ul>
 
             </nav>
@@ -79,8 +78,11 @@
             <section class="busqueda">
 
                 <div class="busqueda-titulo">
+
                     <h3>¿Qué te gustaría leer?</h3>
+
                     <p>Busca por título del libro o nombre del autor.</p>
+
                 </div>
 
                 <div class="buscador">
@@ -110,12 +112,15 @@
             <!-- GALERÍA DE LIBROS -->
             <section class="galeria" id="galeriaLibros">
 
+
                 <!-- LIBRO 1 -->
                 <article class="libro">
 
                     <div class="portada">
+
                         <img src="el_principito.jpg"
                              alt="Portada de El Principito">
+
                     </div>
 
                     <div class="info-libro">
@@ -145,8 +150,10 @@
                 <article class="libro">
 
                     <div class="portada">
+
                         <img src="alicia.jpg"
                              alt="Portada de Alicia en el País de las Maravillas">
+
                     </div>
 
                     <div class="info-libro">
@@ -176,8 +183,10 @@
                 <article class="libro">
 
                     <div class="portada">
+
                         <img src="dorian.jpg"
                              alt="Portada de El retrato de Dorian Gray">
+
                     </div>
 
                     <div class="info-libro">
@@ -207,8 +216,10 @@
                 <article class="libro">
 
                     <div class="portada">
+
                         <img src="frankenstein.jpg"
                              alt="Portada de Frankenstein">
+
                     </div>
 
                     <div class="info-libro">
@@ -238,8 +249,10 @@
                 <article class="libro">
 
                     <div class="portada">
+
                         <img src="romeo.jpg"
                              alt="Portada de Romeo y Julieta">
+
                     </div>
 
                     <div class="info-libro">
@@ -269,8 +282,10 @@
                 <article class="libro">
 
                     <div class="portada">
+
                         <img src="aventuras.jpg"
                              alt="Portada de Las aventuras de Sherlock Holmes">
+
                     </div>
 
                     <div class="info-libro">
@@ -350,7 +365,7 @@
 
             alert("Debes iniciar sesión para acceder a los libros.");
 
-            window.location.replace("Sesion.php");
+            window.location.replace("login.html");
 
         }
 
@@ -363,7 +378,7 @@
 
             sessionStorage.removeItem("usuarioBiblioteca");
 
-            window.location.href = "Ej4.html";
+            window.location.replace("login.html");
 
         });
 
@@ -381,6 +396,8 @@
         const botonLimpiar = document.getElementById("limpiarBusqueda");
 
 
+        // NORMALIZAR TEXTO PARA BUSCAR SIN ACENTOS
+
         function normalizarTexto(texto) {
 
             return texto
@@ -390,6 +407,8 @@
 
         }
 
+
+        // FUNCIÓN PARA BUSCAR LIBROS
 
         function buscarLibros() {
 
@@ -406,6 +425,7 @@
                 const tituloNormalizado = normalizarTexto(titulo);
 
                 const autorNormalizado = normalizarTexto(autor);
+
 
                 if (
                     tituloNormalizado.includes(textoBusqueda) ||
