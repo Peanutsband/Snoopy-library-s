@@ -1,7 +1,7 @@
-css
+
 /* =====================================
    SNOOPY'S LIBRARY
-   DISEÑO EQUILIBRADO
+   DISEÑO ANIMADO Y RESPONSIVO
 ===================================== */
 
 * {
@@ -21,6 +21,10 @@ css
     --amarillo-oscuro: #D9B54D;
     --blanco: #FFFFFF;
     --texto: #526171;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -46,6 +50,48 @@ body {
 }
 
 /* =====================================
+   ANIMACIONES GENERALES
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes aparecerSuave {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes brillar {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(53, 94, 124, .08);
+    }
+    50% {
+        box-shadow: 0 7px 22px rgba(53, 94, 124, .18);
+    }
+}
+
+/* =====================================
    ENCABEZADO
 ===================================== */
 
@@ -60,6 +106,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
+    animation: aparecer 0.7s ease;
 }
 
 .logo-container {
@@ -75,6 +122,11 @@ body {
     border-radius: 50%;
     border: 3px solid white;
     background: white;
+    transition: transform .4s ease;
+}
+
+.logo:hover {
+    transform: rotate(-10deg) scale(1.08);
 }
 
 .site-title {
@@ -108,7 +160,7 @@ body {
     border-radius: 9px;
     font-size: 14px;
     font-weight: 700;
-    transition: .2s;
+    transition: .3s ease;
 }
 
 .main-nav a.active {
@@ -119,6 +171,7 @@ body {
 .main-nav a:hover {
     background: var(--amarillo);
     color: var(--azul-oscuro);
+    transform: translateY(-3px);
 }
 
 /* =====================================
@@ -144,9 +197,454 @@ body {
     border-radius: 18px;
     margin-bottom: 35px;
     border: 2px solid var(--azul);
+    animation: aparecer .9s ease both;
 }
 
 .etiqueta {
     display: inline-block;
     background: var(--amarillo);
-    color: #70551
+    color: #70551F;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 17px;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.titulo {
+    color: var(--azul-oscuro);
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 13px;
+}
+
+.descripcion {
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* =====================================
+   BUSCADOR
+===================================== */
+
+.busqueda {
+    background: var(--blanco);
+    padding: 28px;
+    border-radius: 17px;
+    margin-bottom: 35px;
+    border: 1px solid rgba(53, 94, 124, .12);
+    box-shadow: 0 5px 15px rgba(53, 94, 124, .07);
+    animation: aparecer 1s ease both;
+}
+
+.busqueda-titulo {
+    margin-bottom: 18px;
+}
+
+.busqueda-titulo h3 {
+    color: var(--azul-oscuro);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.busqueda-titulo p {
+    font-size: 14px;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--azul-claro);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 8px 13px;
+    transition: .3s ease;
+}
+
+.buscador:focus-within {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 4px rgba(131, 195, 226, .18);
+}
+
+.icono-busqueda {
+    font-size: 20px;
+}
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--azul-oscuro);
+    font-size: 15px;
+    padding: 10px 0;
+}
+
+.buscador input::placeholder {
+    color: #8296A5;
+}
+
+#limpiarBusqueda {
+    border: none;
+    background: var(--rojo);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#limpiarBusqueda:hover {
+    background: var(--rojo-oscuro);
+    transform: scale(1.05);
+}
+
+.contador {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--azul-oscuro);
+    font-weight: 600;
+}
+
+/* =====================================
+   GALERÍA
+===================================== */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* =====================================
+   TARJETAS DE LIBROS
+===================================== */
+
+.libro {
+    background: var(--blanco);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(53, 94, 124, .12);
+    box-shadow: 0 5px 14px rgba(53, 94, 124, .08);
+    animation: aparecer .8s ease both;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.libro:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.libro:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.libro:nth-child(4) {
+    animation-delay: .3s;
+}
+
+.libro:nth-child(5) {
+    animation-delay: .4s;
+}
+
+.libro:nth-child(6) {
+    animation-delay: .5s;
+}
+
+.libro:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 14px 28px rgba(53, 94, 124, .18);
+}
+
+/* =====================================
+   PORTADAS
+===================================== */
+
+.portada {
+    height: 270px;
+    background: var(--azul-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 15px;
+}
+
+.portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .5s ease;
+}
+
+.libro:hover .portada img {
+    transform: scale(1.07);
+}
+
+/* =====================================
+   INFORMACIÓN DEL LIBRO
+===================================== */
+
+.info-libro {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.categoria {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--amarillo);
+    color: #70551F;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.info-libro h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+}
+
+.info-libro h3 a {
+    color: var(--azul-oscuro);
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.info-libro h3 a:hover {
+    color: var(--rojo);
+}
+
+.autor {
+    font-size: 13px;
+    color: #82909C;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   BOTÓN DE DESCARGA
+===================================== */
+
+.boton-descarga {
+    display: block;
+    text-align: center;
+    margin-top: auto;
+    background: var(--rojo);
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.boton-descarga:hover {
+    background: var(--rojo-oscuro);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(150, 59, 56, .22);
+}
+
+.boton-descarga:active {
+    transform: scale(.96);
+}
+
+/* =====================================
+   SIN RESULTADOS
+===================================== */
+
+.sin-resultados {
+    display: none;
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--azul-claro);
+    border-radius: 16px;
+    margin-top: 25px;
+    animation: aparecer .5s ease;
+}
+
+.sin-resultados span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.sin-resultados h3 {
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+}
+
+.sin-resultados p {
+    font-size: 14px;
+}
+
+/* =====================================
+   BOTÓN VOLVER
+===================================== */
+
+.volver {
+    text-align: center;
+    margin: 40px 0 10px;
+}
+
+.volver a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--azul-oscuro);
+    background: var(--amarillo);
+    padding: 13px 23px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.volver a:hover {
+    background: var(--amarillo-oscuro);
+    transform: translateY(-4px);
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+.site-footer {
+    background: var(--azul-oscuro);
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+    line-height: 1.8;
+    border-top: 5px solid var(--amarillo);
+    animation: aparecer 1s ease;
+}
+
+.site-footer p {
+    font-size: 14px;
+}
+
+.site-footer span {
+    font-size: 12px;
+    color: var(--azul-claro);
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 15px 4%;
+    }
+
+    .contenido {
+        width: 92%;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE - CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        position: relative;
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 12px;
+    }
+
+    .logo {
+        width: 53px;
+        height: 53px;
+    }
+
+    .site-title {
+        font-size: 21px;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .main-nav a {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .contenido {
+        width: 91%;
+        padding: 28px 0;
+    }
+
+    .bienvenida {
+        padding: 30px 17px;
+    }
+
+    .busqueda {
+        padding: 20px 15px;
+    }
+
+    .buscador {
+        flex-wrap: wrap;
+    }
+
+    .buscador input {
+        width: 70%;
+    }
+
+    #limpiarBusqueda {
+        width: 100%;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .portada {
+        height: 280px;
+    }
+
+    .info-libro {
+        padding: 18px;
+    }
+
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
