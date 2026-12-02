@@ -1,5 +1,7 @@
 ```css
-/* --- ESTILOS GENERALES --- */
+/* =====================================
+   SNOOPY'S LIBRARY - DISEÑO DE LIBROS
+===================================== */
 
 :root {
     --rojo: #C9363E;
@@ -13,60 +15,58 @@
 }
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--beige);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--beige);
+    color: var(--texto);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    min-height: 100vh;
-    padding: 20px 0;
-    color: var(--texto);
+    padding: 25px 0;
 }
 
-/* --- MARCO DEL NAVEGADOR --- */
+/* MARCO PRINCIPAL */
 
 .browser-frame {
-    width: 1000px;
+    width: 1050px;
     max-width: 95%;
-    background-color: var(--crema);
-    border-radius: 10px;
-    box-shadow: 0 8px 22px rgba(83, 61, 42, 0.18);
+    background: var(--crema);
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #BCA987;
+    border: 1px solid #C5B394;
+    box-shadow: 0 10px 30px rgba(50, 40, 30, 0.16);
 }
 
 .browser-frame::before {
     content: "";
     display: block;
-    height: 30px;
+    height: 32px;
     background-color: #CBB794;
     border-bottom: 1px solid #BCA987;
-
     background-image:
         radial-gradient(circle, #C9363E 6px, transparent 7px),
         radial-gradient(circle, #FFD928 6px, transparent 7px),
-        radial-gradient(circle, #B5A58D 6px, transparent 7px);
-
-    background-position: 10px 50%, 30px 50%, 50px 50%;
+        radial-gradient(circle, #A99A82 6px, transparent 7px);
+    background-position: 12px center, 32px center, 52px center;
     background-repeat: no-repeat;
 }
 
-/* --- ENCABEZADO --- */
+/* ENCABEZADO */
 
 .site-header {
-    background-color: var(--rojo);
+    background: var(--rojo);
     color: white;
-    padding: 15px 30px;
+    padding: 20px 35px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    border-bottom: 4px solid var(--amarillo);
+    border-bottom: 5px solid var(--amarillo);
 }
 
 .logo-container {
@@ -76,195 +76,212 @@ body {
 }
 
 .logo {
-    width: 60px;
-    height: 60px;
+    width: 65px;
+    height: 65px;
     object-fit: contain;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 .site-title {
+    font-size: 1.55rem;
+    font-weight: 700;
     color: white;
-    font-size: 1.5rem;
-    font-weight: 600;
 }
 
 .subtitulo-logo {
-    color: #FFF3D5;
-    font-size: 0.9rem;
-    margin-top: 3px;
+    font-size: 0.85rem;
+    color: #FFE9D0;
+    margin-top: 4px;
 }
 
-/* --- NAVEGACIÓN --- */
+/* MENÚ */
 
 .main-nav ul {
     list-style: none;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
-.main-nav a {
-    text-decoration: none;
-    color: white;
-    font-weight: 500;
-    padding: 9px 12px;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-
-.main-nav a:hover,
-.main-nav a.active {
-    background-color: var(--rojo-oscuro);
-}
-
-/* --- CONTENIDO PRINCIPAL --- */
-
-.contenido {
-    padding: 35px 30px;
-    background-color: var(--crema);
-}
-
-/* --- BIENVENIDA --- */
-
-.bienvenida {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.etiqueta {
-    display: inline-block;
-    background-color: #F5E8BD;
-    color: var(--azul);
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    margin-bottom: 12px;
-}
-
-.titulo {
-    color: var(--azul);
-    font-size: 2rem;
-    margin-bottom: 12px;
-    text-align: center;
-}
-
-.descripcion {
-    color: #5D5A54;
-    line-height: 1.6;
-    text-align: center;
-}
-
-/* --- BUSCADOR --- */
-
-.busqueda {
-    margin-bottom: 22px;
-}
-
-.busqueda-titulo h3 {
-    color: var(--azul);
-    font-size: 1.15rem;
-    margin-bottom: 5px;
-}
-
-.busqueda-titulo p {
-    color: #65594B;
-    margin-bottom: 12px;
-}
-
-.buscador {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
+.main-nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background: var(--rojo-oscuro);
+}
+
+/* CONTENIDO */
+
+.contenido {
+    padding: 45px 40px;
+    background: var(--crema);
+}
+
+/* PRESENTACIÓN */
+
+.bienvenida {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: #F3E2AD;
+    color: var(--azul);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.titulo {
+    color: var(--azul);
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.descripcion {
+    max-width: 650px;
+    margin: auto;
+    color: #65594B;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* BUSCADOR */
+
+.busqueda {
+    background: var(--blanco);
+    padding: 22px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--rojo);
+    box-shadow: 0 3px 12px rgba(60, 45, 30, 0.06);
+}
+
+.busqueda-titulo h3 {
+    color: var(--azul);
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.busqueda-titulo p {
+    color: #74695C;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .icono-busqueda {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
 }
 
 .buscador input {
-    width: 300px;
-    max-width: 65%;
-    padding: 10px 12px;
-    border: 1px solid #CBB794;
-    border-radius: 6px;
-    background-color: white;
+    flex: 1;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 1px solid #D6C6A8;
+    border-radius: 7px;
+    background: white;
     color: var(--texto);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     outline: none;
 }
 
 .buscador input:focus {
     border-color: var(--rojo);
-    box-shadow: 0 0 0 2px rgba(201, 54, 62, 0.12);
+    box-shadow: 0 0 0 3px rgba(201, 54, 62, 0.10);
 }
 
 .buscador button {
-    padding: 10px 15px;
-    background-color: var(--azul);
+    padding: 12px 18px;
+    background: var(--azul);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
-    transition: background-color 0.3s;
+    font-weight: 600;
+    transition: 0.25s;
 }
 
 .buscador button:hover {
-    background-color: #244F79;
+    background: #24547E;
 }
 
 .contador {
+    margin-top: 12px;
     color: var(--azul);
     font-size: 0.9rem;
-    margin-top: 10px;
+    font-weight: 600;
 }
 
-/* --- GALERÍA DE LIBROS --- */
+/* GALERÍA */
 
 .galeria {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
 .libro {
     display: flex;
     flex-direction: column;
-    background-color: #FFF9E9;
-    border: 2px solid var(--amarillo);
-    border-radius: 12px;
+    background: var(--blanco);
+    border: 1px solid #E3D5BB;
+    border-radius: 13px;
     padding: 18px;
     text-align: center;
-    box-shadow: 3px 3px 0 #E8C94E;
-    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 12px rgba(60, 45, 30, 0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .libro:hover {
-    transform: translateY(-6px);
-    box-shadow: 5px 7px 0 #E8C94E;
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(60, 45, 30, 0.13);
 }
 
 /* PORTADAS */
 
 .portada {
     width: 100%;
-    height: 230px;
-    background-color: white;
-    border-radius: 7px;
-    padding: 8px;
-    margin-bottom: 15px;
+    height: 240px;
+    background: #F0E6D4;
+    border-radius: 9px;
+    padding: 10px;
+    margin-bottom: 17px;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
 .portada img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border-radius: 4px;
+    border-radius: 5px;
+    transition: transform 0.3s;
 }
 
-/* INFORMACIÓN DEL LIBRO */
+.libro:hover .portada img {
+    transform: scale(1.04);
+}
+
+/* INFORMACIÓN */
 
 .info-libro {
     display: flex;
@@ -275,17 +292,20 @@ body {
 
 .categoria {
     display: inline-block;
-    background-color: #F5E8BD;
+    background: #F3E2AD;
     color: var(--azul);
-    padding: 6px 12px;
-    border-radius: 15px;
-    font-size: 0.82rem;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
     margin-bottom: 12px;
 }
 
 .info-libro h3 {
+    color: var(--azul);
     font-size: 1.05rem;
-    margin-bottom: 8px;
+    line-height: 1.4;
+    margin-bottom: 9px;
 }
 
 .info-libro h3 a {
@@ -299,123 +319,126 @@ body {
 }
 
 .autor {
-    color: #65594B;
-    font-size: 0.9rem;
-    margin-bottom: 15px;
+    color: #74695C;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
 }
 
-/* BOTÓN DE DESCARGA */
+/* DESCARGA */
 
 .boton-descarga {
     display: inline-block;
     margin-top: auto;
-    background-color: var(--rojo);
+    background: var(--rojo);
     color: white;
-    padding: 10px 16px;
-    border-radius: 6px;
+    padding: 11px 19px;
+    border-radius: 7px;
     text-decoration: none;
     font-size: 0.9rem;
-    font-weight: 500;
-    transition: background-color 0.3s;
+    font-weight: 600;
+    transition: 0.25s;
 }
 
 .boton-descarga:hover {
-    background-color: var(--rojo-oscuro);
+    background: var(--rojo-oscuro);
+    transform: scale(1.03);
 }
 
-/* --- SIN RESULTADOS --- */
+/* SIN RESULTADOS */
 
 .sin-resultados {
     display: none;
     text-align: center;
-    padding: 30px 15px;
+    padding: 35px 15px;
     color: var(--azul);
 }
 
 .sin-resultados span {
-    font-size: 2.5rem;
+    font-size: 2.7rem;
 }
 
 .sin-resultados h3 {
-    margin: 10px 0;
     color: var(--rojo);
+    margin: 12px 0;
 }
 
 .sin-resultados p {
-    color: #65594B;
+    color: #74695C;
 }
 
-/* --- BOTÓN VOLVER --- */
+/* VOLVER */
 
 .volver {
     text-align: center;
-    margin: 35px 0 10px;
+    margin: 40px 0 10px;
 }
 
 .volver a {
     display: inline-block;
-    background-color: var(--azul);
+    background: var(--azul);
     color: white;
-    padding: 12px 22px;
-    border-radius: 6px;
+    padding: 13px 25px;
+    border-radius: 8px;
     text-decoration: none;
-    transition: background-color 0.3s;
+    font-weight: 600;
+    transition: 0.25s;
 }
 
 .volver a:hover {
-    background-color: var(--rojo);
+    background: var(--rojo);
 }
 
-/* --- PIE DE PÁGINA --- */
+/* PIE DE PÁGINA */
 
 .site-footer {
-    background-color: var(--rojo);
+    background: var(--rojo);
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 23px;
     font-size: 0.9rem;
-    border-top: 4px solid var(--amarillo);
+    border-top: 5px solid var(--amarillo);
 }
 
 .site-footer span {
     display: inline-block;
-    margin-top: 6px;
-    color: #FFF3D5;
+    margin-top: 7px;
+    color: #FFE9D0;
 }
 
-/* --- ADAPTACIÓN A CELULARES --- */
+/* TABLET */
 
-@media (max-width: 700px) {
-
+@media (max-width: 800px) {
     .site-header {
         flex-direction: column;
-        gap: 20px;
         text-align: center;
     }
 
-    .main-nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
     .galeria {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
 }
 
-@media (max-width: 450px) {
+/* CELULAR */
 
-    .galeria {
-        grid-template-columns: 1fr;
+@media (max-width: 500px) {
+    body {
+        padding: 10px 0;
+    }
+
+    .browser-frame {
+        max-width: 97%;
     }
 
     .contenido {
-        padding: 25px 15px;
+        padding: 28px 16px;
     }
 
     .titulo {
-        font-size: 1.6rem;
+        font-size: 1.7rem;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
     }
 
     .buscador {
@@ -423,9 +446,17 @@ body {
     }
 
     .buscador input {
-        width: 100%;
         max-width: 100%;
+        width: 100%;
     }
 
+    .buscador button {
+        flex: 1;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
 ```
