@@ -8,7 +8,7 @@
     --color-red: #B92E38;
     --color-text: #4A4038;
     --color-white: #FFFCF5;
-    --color-beige: #EDE2CC;
+    --color-beige: #D8C5A5;
 }
 
 * {
@@ -31,19 +31,19 @@ body {
 .browser-frame {
     width: 1000px;
     max-width: 95%;
-    background-color: #FFFCF5;
+    background-color: #F8F1E5;
     border-radius: 10px;
     box-shadow: 0 8px 22px rgba(83, 61, 42, 0.15);
     overflow: hidden;
-    border: 1px solid #D9CBB3;
+    border: 1px solid #BCA987;
 }
 
 .browser-frame::before {
     content: "";
     display: block;
     height: 30px;
-    background-color: #E5D8C3;
-    border-bottom: 1px solid #D2C3AB;
+    background-color: #CBB794;
+    border-bottom: 1px solid #BCA987;
 
     background-image:
         radial-gradient(circle, #C9363E 6px, transparent 7px),
@@ -202,58 +202,4 @@ body {
 
 .volver a {
     display: inline-block;
-    background-color: var(--color-primary);
-    color: white;
-    padding: 12px 22px;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: background-color 0.3s;
-}
-
-.volver a:hover {
-    background-color: #A92732;
-}
-
-/* --- PIE DE PÁGINA --- */
-
-.site-footer {
-    background-color: var(--color-primary);
-    color: white;
-    text-align: center;
-    padding: 20px;
-    font-size: 0.9rem;
-    border-top: 4px solid var(--color-yellow);
-}
-
-/* --- ADAPTACIÓN A CELULARES --- */
-
-@media (max-width: 700px) {
-
-    .site-header {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .main-nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .galeria {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-@media (max-width: 450px) {
-
-    .galeria {
-        grid-template-columns: 1fr;
-    }
-
-    .contenido {
-        padding: 25px 15px;
-    }
-
-}
-```
+    background
