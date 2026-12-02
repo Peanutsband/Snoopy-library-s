@@ -1,650 +1,259 @@
-
-/* =====================================
-   SNOOPY'S LIBRARY
-   DISEÑO ANIMADO Y RESPONSIVO
-===================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+```css
+/* --- ESTILOS GENERALES --- */
 
 :root {
-    --rojo: #B94B48;
-    --rojo-oscuro: #963B38;
-    --beige: #EADCC5;
-    --azul: #83C3E2;
-    --azul-oscuro: #355E7C;
-    --azul-claro: #E4F1F7;
-    --amarillo: #F5D46F;
-    --amarillo-oscuro: #D9B54D;
-    --blanco: #FFFFFF;
-    --texto: #526171;
+    --color-primary: #C9363E;
+    --color-yellow: #FFD928;
+    --color-blue: #35465A;
+    --color-red: #B92E38;
+    --color-text: #4A4038;
+    --color-white: #FFFCF5;
+    --color-beige: #EDE2CC;
 }
 
-html {
-    scroll-behavior: smooth;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: var(--beige);
-    background-image:
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 65px,
-            rgba(130, 95, 55, 0.035) 66px,
-            transparent 68px
-        );
-    color: var(--texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-beige);
+    display: flex;
+    justify-content: center;
     min-height: 100vh;
+    padding: 20px 0;
 }
+
+/* --- MARCO DEL NAVEGADOR --- */
 
 .browser-frame {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    width: 1000px;
+    max-width: 95%;
+    background-color: #FFFCF5;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(83, 61, 42, 0.15);
+    overflow: hidden;
+    border: 1px solid #D9CBB3;
 }
 
-/* =====================================
-   ANIMACIONES GENERALES
-===================================== */
+.browser-frame::before {
+    content: "";
+    display: block;
+    height: 30px;
+    background-color: #E5D8C3;
+    border-bottom: 1px solid #D2C3AB;
 
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    background-image:
+        radial-gradient(circle, #C9363E 6px, transparent 7px),
+        radial-gradient(circle, #FFD928 6px, transparent 7px),
+        radial-gradient(circle, #B5A58D 6px, transparent 7px);
+
+    background-position: 10px 50%, 30px 50%, 50px 50%;
+    background-repeat: no-repeat;
 }
 
-@keyframes flotar {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-7px);
-    }
-}
-
-@keyframes aparecerSuave {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes brillar {
-    0%, 100% {
-        box-shadow: 0 4px 12px rgba(53, 94, 124, .08);
-    }
-    50% {
-        box-shadow: 0 7px 22px rgba(53, 94, 124, .18);
-    }
-}
-
-/* =====================================
-   ENCABEZADO
-===================================== */
+/* --- ENCABEZADO --- */
 
 .site-header {
-    background: var(--azul);
-    padding: 16px 7%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 15px 30px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 6px solid var(--amarillo);
-    box-shadow: 0 3px 8px rgba(0,0,0,.08);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    animation: aparecer 0.7s ease;
+
+    border-bottom: 4px solid var(--color-yellow);
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 15px;
 }
 
 .logo {
-    width: 62px;
-    height: 62px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid white;
-    background: white;
-    transition: transform .4s ease;
-}
-
-.logo:hover {
-    transform: rotate(-10deg) scale(1.08);
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 6px;
 }
 
 .site-title {
-    font-size: 25px;
-    color: var(--azul-oscuro);
-    font-weight: 800;
-}
-
-.subtitulo-logo {
-    color: var(--azul-oscuro);
-    font-size: 12px;
-    margin-top: 3px;
-}
-
-/* =====================================
-   NAVEGACIÓN
-===================================== */
-
-.main-nav ul {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    list-style: none;
-}
-
-.main-nav a {
-    display: inline-block;
-    text-decoration: none;
-    color: var(--azul-oscuro);
-    padding: 12px 18px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: .3s ease;
-}
-
-.main-nav a.active {
-    background: var(--rojo);
-    color: white;
-}
-
-.main-nav a:hover {
-    background: var(--amarillo);
-    color: var(--azul-oscuro);
-    transform: translateY(-3px);
-}
-
-/* =====================================
-   CONTENIDO
-===================================== */
-
-.contenido {
-    width: 86%;
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 45px 0;
-    flex: 1;
-}
-
-/* =====================================
-   BIENVENIDA
-===================================== */
-
-.bienvenida {
-    text-align: center;
-    background: var(--azul-claro);
-    padding: 40px 25px;
-    border-radius: 18px;
-    margin-bottom: 35px;
-    border: 2px solid var(--azul);
-    animation: aparecer .9s ease both;
-}
-
-.etiqueta {
-    display: inline-block;
-    background: var(--amarillo);
-    color: #70551F;
-    padding: 9px 18px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 17px;
-    animation: flotar 3s ease-in-out infinite;
-}
-
-.titulo {
-    color: var(--azul-oscuro);
-    font-size: clamp(25px, 4vw, 36px);
-    margin-bottom: 13px;
-}
-
-.descripcion {
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 700px;
-    margin: auto;
-}
-
-/* =====================================
-   BUSCADOR
-===================================== */
-
-.busqueda {
-    background: var(--blanco);
-    padding: 28px;
-    border-radius: 17px;
-    margin-bottom: 35px;
-    border: 1px solid rgba(53, 94, 124, .12);
-    box-shadow: 0 5px 15px rgba(53, 94, 124, .07);
-    animation: aparecer 1s ease both;
-}
-
-.busqueda-titulo {
-    margin-bottom: 18px;
-}
-
-.busqueda-titulo h3 {
-    color: var(--azul-oscuro);
-    font-size: 21px;
-    margin-bottom: 7px;
-}
-
-.busqueda-titulo p {
-    font-size: 14px;
-}
-
-.buscador {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--azul-claro);
-    border: 2px solid transparent;
-    border-radius: 12px;
-    padding: 8px 13px;
-    transition: .3s ease;
-}
-
-.buscador:focus-within {
-    border-color: var(--azul);
-    box-shadow: 0 0 0 4px rgba(131, 195, 226, .18);
-}
-
-.icono-busqueda {
-    font-size: 20px;
-}
-
-.buscador input {
-    flex: 1;
-    min-width: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--azul-oscuro);
-    font-size: 15px;
-    padding: 10px 0;
-}
-
-.buscador input::placeholder {
-    color: #8296A5;
-}
-
-#limpiarBusqueda {
-    border: none;
-    background: var(--rojo);
-    color: white;
-    padding: 11px 18px;
-    border-radius: 9px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .3s ease;
-}
-
-#limpiarBusqueda:hover {
-    background: var(--rojo-oscuro);
-    transform: scale(1.05);
-}
-
-.contador {
-    margin-top: 14px;
-    font-size: 13px;
-    color: var(--azul-oscuro);
+    font-size: 1.5rem;
     font-weight: 600;
 }
 
-/* =====================================
-   GALERÍA
-===================================== */
+/* --- NAVEGACIÓN --- */
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: #A92732;
+}
+
+/* --- CONTENIDO --- */
+
+.contenido {
+    padding: 35px 30px;
+}
+
+.titulo {
+    color: var(--color-primary);
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.descripcion {
+    color: #65594B;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* --- GALERÍA DE LIBROS --- */
 
 .galeria {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 25px;
-    align-items: stretch;
 }
-
-/* =====================================
-   TARJETAS DE LIBROS
-===================================== */
 
 .libro {
-    background: var(--blanco);
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid rgba(53, 94, 124, .12);
-    box-shadow: 0 5px 14px rgba(53, 94, 124, .08);
-    animation: aparecer .8s ease both;
-    transition: transform .35s ease, box-shadow .35s ease;
-}
+    background-color: #FFF9E9;
+    border: 2px solid var(--color-yellow);
+    border-radius: 10px;
+    padding: 18px;
 
-.libro:nth-child(2) {
-    animation-delay: .1s;
-}
+    text-align: center;
 
-.libro:nth-child(3) {
-    animation-delay: .2s;
-}
+    box-shadow: 3px 3px 0 #E8C94E;
 
-.libro:nth-child(4) {
-    animation-delay: .3s;
-}
-
-.libro:nth-child(5) {
-    animation-delay: .4s;
-}
-
-.libro:nth-child(6) {
-    animation-delay: .5s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .libro:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 14px 28px rgba(53, 94, 124, .18);
+    transform: translateY(-6px);
+    box-shadow: 5px 7px 0 #E8C94E;
 }
 
-/* =====================================
-   PORTADAS
-===================================== */
-
-.portada {
-    height: 270px;
-    background: var(--azul-claro);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    padding: 15px;
-}
-
-.portada img {
+.libro img {
     width: 100%;
-    height: 100%;
+    height: 230px;
     object-fit: contain;
-    transition: transform .5s ease;
+    background-color: #FFFFFF;
+    border-radius: 6px;
+    margin-bottom: 15px;
 }
 
-.libro:hover .portada img {
-    transform: scale(1.07);
-}
-
-/* =====================================
-   INFORMACIÓN DEL LIBRO
-===================================== */
-
-.info-libro {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.categoria {
-    display: inline-block;
-    align-self: flex-start;
-    background: var(--amarillo);
-    color: #70551F;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.info-libro h3 {
-    font-size: 18px;
-    line-height: 1.4;
-    margin-bottom: 9px;
-}
-
-.info-libro h3 a {
-    color: var(--azul-oscuro);
-    text-decoration: none;
-    transition: color .3s ease;
-}
-
-.info-libro h3 a:hover {
-    color: var(--rojo);
-}
-
-.autor {
-    font-size: 13px;
-    color: #82909C;
-    margin-bottom: 20px;
-}
-
-/* =====================================
-   BOTÓN DE DESCARGA
-===================================== */
-
-.boton-descarga {
-    display: block;
-    text-align: center;
-    margin-top: auto;
-    background: var(--rojo);
-    color: white;
-    text-decoration: none;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: .3s ease;
-}
-
-.boton-descarga:hover {
-    background: var(--rojo-oscuro);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 12px rgba(150, 59, 56, .22);
-}
-
-.boton-descarga:active {
-    transform: scale(.96);
-}
-
-/* =====================================
-   SIN RESULTADOS
-===================================== */
-
-.sin-resultados {
-    display: none;
-    text-align: center;
-    padding: 45px 20px;
-    background: var(--azul-claro);
-    border-radius: 16px;
-    margin-top: 25px;
-    animation: aparecer .5s ease;
-}
-
-.sin-resultados span {
-    display: block;
-    font-size: 45px;
-    margin-bottom: 12px;
-    animation: flotar 3s ease-in-out infinite;
-}
-
-.sin-resultados h3 {
-    color: var(--azul-oscuro);
+.libro h3 {
+    font-size: 1.05rem;
     margin-bottom: 10px;
 }
 
-.sin-resultados p {
-    font-size: 14px;
+.libro h3 a {
+    color: var(--color-primary);
+    text-decoration: none;
 }
 
-/* =====================================
-   BOTÓN VOLVER
-===================================== */
+.libro h3 a:hover {
+    color: var(--color-red);
+    text-decoration: underline;
+}
+
+.libro p {
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.libro span {
+    display: inline-block;
+    background-color: #F5E8BD;
+    color: #665329;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+/* --- BOTÓN PARA REGRESAR --- */
 
 .volver {
     text-align: center;
-    margin: 40px 0 10px;
+    margin: 35px 0 10px;
 }
 
 .volver a {
     display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
     text-decoration: none;
-    color: var(--azul-oscuro);
-    background: var(--amarillo);
-    padding: 13px 23px;
-    border-radius: 10px;
-    font-weight: 700;
-    transition: .3s ease;
+    transition: background-color 0.3s;
 }
 
 .volver a:hover {
-    background: var(--amarillo-oscuro);
-    transform: translateY(-4px);
+    background-color: #A92732;
 }
 
-/* =====================================
-   PIE DE PÁGINA
-===================================== */
+/* --- PIE DE PÁGINA --- */
 
 .site-footer {
-    background: var(--azul-oscuro);
+    background-color: var(--color-primary);
     color: white;
     text-align: center;
-    padding: 24px 15px;
-    line-height: 1.8;
-    border-top: 5px solid var(--amarillo);
-    animation: aparecer 1s ease;
+    padding: 20px;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--color-yellow);
 }
 
-.site-footer p {
-    font-size: 14px;
-}
+/* --- ADAPTACIÓN A CELULARES --- */
 
-.site-footer span {
-    font-size: 12px;
-    color: var(--azul-claro);
-}
-
-/* =====================================
-   RESPONSIVE - TABLET
-===================================== */
-
-@media (max-width: 900px) {
+@media (max-width: 700px) {
 
     .site-header {
-        padding: 15px 4%;
-    }
-
-    .contenido {
-        width: 92%;
-    }
-
-    .galeria {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-/* =====================================
-   RESPONSIVE - CELULARES
-===================================== */
-
-@media (max-width: 600px) {
-
-    .site-header {
-        position: relative;
         flex-direction: column;
-        gap: 18px;
-        padding: 18px 12px;
-    }
-
-    .logo {
-        width: 53px;
-        height: 53px;
-    }
-
-    .site-title {
-        font-size: 21px;
+        gap: 20px;
     }
 
     .main-nav ul {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 5px;
-    }
-
-    .main-nav a {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-
-    .contenido {
-        width: 91%;
-        padding: 28px 0;
-    }
-
-    .bienvenida {
-        padding: 30px 17px;
-    }
-
-    .busqueda {
-        padding: 20px 15px;
-    }
-
-    .buscador {
-        flex-wrap: wrap;
-    }
-
-    .buscador input {
-        width: 70%;
-    }
-
-    #limpiarBusqueda {
-        width: 100%;
     }
 
     .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .galeria {
         grid-template-columns: 1fr;
-        gap: 20px;
     }
 
-    .portada {
-        height: 280px;
-    }
-
-    .info-libro {
-        padding: 18px;
+    .contenido {
+        padding: 25px 15px;
     }
 
 }
-
-/* =====================================
-   ACCESIBILIDAD
-===================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-    }
-
-}
+```
