@@ -2,13 +2,14 @@
 /* --- ESTILOS GENERALES --- */
 
 :root {
-    --color-primary: #C9363E;
-    --color-yellow: #FFD928;
-    --color-blue: #35465A;
-    --color-red: #B92E38;
-    --color-text: #4A4038;
-    --color-white: #FFFCF5;
-    --color-beige: #D8C5A5;
+    --rojo: #C9363E;
+    --rojo-oscuro: #A92732;
+    --azul: #173B63;
+    --amarillo: #FFD928;
+    --beige: #D8C5A5;
+    --crema: #F8F1E5;
+    --blanco: #FFFCF5;
+    --texto: #35465A;
 }
 
 * {
@@ -19,11 +20,12 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--color-beige);
+    background-color: var(--beige);
     display: flex;
     justify-content: center;
     min-height: 100vh;
     padding: 20px 0;
+    color: var(--texto);
 }
 
 /* --- MARCO DEL NAVEGADOR --- */
@@ -31,9 +33,9 @@ body {
 .browser-frame {
     width: 1000px;
     max-width: 95%;
-    background-color: #F8F1E5;
+    background-color: var(--crema);
     border-radius: 10px;
-    box-shadow: 0 8px 22px rgba(83, 61, 42, 0.15);
+    box-shadow: 0 8px 22px rgba(83, 61, 42, 0.18);
     overflow: hidden;
     border: 1px solid #BCA987;
 }
@@ -57,15 +59,14 @@ body {
 /* --- ENCABEZADO --- */
 
 .site-header {
-    background-color: var(--color-primary);
-    color: var(--color-white);
+    background-color: var(--rojo);
+    color: white;
     padding: 15px 30px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    border-bottom: 4px solid var(--color-yellow);
+    gap: 20px;
+    border-bottom: 4px solid var(--amarillo);
 }
 
 .logo-container {
@@ -82,8 +83,15 @@ body {
 }
 
 .site-title {
+    color: white;
     font-size: 1.5rem;
     font-weight: 600;
+}
+
+.subtitulo-logo {
+    color: #FFF3D5;
+    font-size: 0.9rem;
+    margin-top: 3px;
 }
 
 /* --- NAVEGACIÓN --- */
@@ -91,42 +99,123 @@ body {
 .main-nav ul {
     list-style: none;
     display: flex;
-    gap: 20px;
+    gap: 12px;
+    align-items: center;
 }
 
 .main-nav a {
     text-decoration: none;
     color: white;
     font-weight: 500;
-    padding: 8px 10px;
+    padding: 9px 12px;
     border-radius: 5px;
     transition: background-color 0.3s;
 }
 
 .main-nav a:hover,
 .main-nav a.active {
-    background-color: #A92732;
+    background-color: var(--rojo-oscuro);
 }
 
-/* --- CONTENIDO --- */
+/* --- CONTENIDO PRINCIPAL --- */
 
 .contenido {
     padding: 35px 30px;
+    background-color: var(--crema);
 }
 
-.titulo {
-    color: var(--color-primary);
+/* --- BIENVENIDA --- */
+
+.bienvenida {
     text-align: center;
-    font-family: 'Segoe UI', sans-serif;
-    font-size: 2rem;
+    margin-bottom: 35px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #F5E8BD;
+    color: var(--azul);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
     margin-bottom: 12px;
 }
 
-.descripcion {
-    color: #65594B;
+.titulo {
+    color: var(--azul);
+    font-size: 2rem;
+    margin-bottom: 12px;
     text-align: center;
+}
+
+.descripcion {
+    color: #5D5A54;
     line-height: 1.6;
-    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* --- BUSCADOR --- */
+
+.busqueda {
+    margin-bottom: 22px;
+}
+
+.busqueda-titulo h3 {
+    color: var(--azul);
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+}
+
+.busqueda-titulo p {
+    color: #65594B;
+    margin-bottom: 12px;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icono-busqueda {
+    font-size: 1.2rem;
+}
+
+.buscador input {
+    width: 300px;
+    max-width: 65%;
+    padding: 10px 12px;
+    border: 1px solid #CBB794;
+    border-radius: 6px;
+    background-color: white;
+    color: var(--texto);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.buscador input:focus {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 2px rgba(201, 54, 62, 0.12);
+}
+
+.buscador button {
+    padding: 10px 15px;
+    background-color: var(--azul);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.buscador button:hover {
+    background-color: #244F79;
+}
+
+.contador {
+    color: var(--azul);
+    font-size: 0.9rem;
+    margin-top: 10px;
 }
 
 /* --- GALERÍA DE LIBROS --- */
@@ -138,15 +227,14 @@ body {
 }
 
 .libro {
+    display: flex;
+    flex-direction: column;
     background-color: #FFF9E9;
-    border: 2px solid var(--color-yellow);
-    border-radius: 10px;
+    border: 2px solid var(--amarillo);
+    border-radius: 12px;
     padding: 18px;
-
     text-align: center;
-
     box-shadow: 3px 3px 0 #E8C94E;
-
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -155,45 +243,109 @@ body {
     box-shadow: 5px 7px 0 #E8C94E;
 }
 
-.libro img {
+/* PORTADAS */
+
+.portada {
     width: 100%;
     height: 230px;
-    object-fit: contain;
-    background-color: #FFFFFF;
-    border-radius: 6px;
+    background-color: white;
+    border-radius: 7px;
+    padding: 8px;
     margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.libro h3 {
+.portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* INFORMACIÓN DEL LIBRO */
+
+.info-libro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.categoria {
+    display: inline-block;
+    background-color: #F5E8BD;
+    color: var(--azul);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+}
+
+.info-libro h3 {
     font-size: 1.05rem;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
-.libro h3 a {
-    color: var(--color-primary);
+.info-libro h3 a {
+    color: var(--rojo);
     text-decoration: none;
 }
 
-.libro h3 a:hover {
-    color: var(--color-red);
+.info-libro h3 a:hover {
+    color: var(--azul);
     text-decoration: underline;
 }
 
-.libro p {
-    color: var(--color-text);
-    margin-bottom: 10px;
+.autor {
+    color: #65594B;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
 }
 
-.libro span {
+/* BOTÓN DE DESCARGA */
+
+.boton-descarga {
     display: inline-block;
-    background-color: #F5E8BD;
-    color: #665329;
-    padding: 6px 12px;
-    border-radius: 15px;
-    font-size: 0.85rem;
+    margin-top: auto;
+    background-color: var(--rojo);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
 }
 
-/* --- BOTÓN PARA REGRESAR --- */
+.boton-descarga:hover {
+    background-color: var(--rojo-oscuro);
+}
+
+/* --- SIN RESULTADOS --- */
+
+.sin-resultados {
+    display: none;
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--azul);
+}
+
+.sin-resultados span {
+    font-size: 2.5rem;
+}
+
+.sin-resultados h3 {
+    margin: 10px 0;
+    color: var(--rojo);
+}
+
+.sin-resultados p {
+    color: #65594B;
+}
+
+/* --- BOTÓN VOLVER --- */
 
 .volver {
     text-align: center;
@@ -202,4 +354,78 @@ body {
 
 .volver a {
     display: inline-block;
-    background
+    background-color: var(--azul);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.volver a:hover {
+    background-color: var(--rojo);
+}
+
+/* --- PIE DE PÁGINA --- */
+
+.site-footer {
+    background-color: var(--rojo);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--amarillo);
+}
+
+.site-footer span {
+    display: inline-block;
+    margin-top: 6px;
+    color: #FFF3D5;
+}
+
+/* --- ADAPTACIÓN A CELULARES --- */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido {
+        padding: 25px 15px;
+    }
+
+    .titulo {
+        font-size: 1.6rem;
+    }
+
+    .buscador {
+        flex-wrap: wrap;
+    }
+
+    .buscador input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+}
+```
