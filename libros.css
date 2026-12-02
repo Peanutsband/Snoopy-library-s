@@ -1,7 +1,19 @@
+```css
+/* =========================================
+   SNOOPY'S LIBRARY - PÁGINA DE LIBROS
+========================================= */
 
-/* =====================================
-   CONFIGURACIÓN GENERAL
-===================================== */
+:root {
+    --rojo: #C9363E;
+    --rojo-oscuro: #A92732;
+    --azul: #173B63;
+    --azul-claro: #24547E;
+    --amarillo: #FFD928;
+    --beige: #D8C5A5;
+    --crema: #F8F1E5;
+    --blanco: #FFFCF5;
+    --texto: #35465A;
+}
 
 * {
     margin: 0;
@@ -10,287 +22,280 @@
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f3f5f9;
-    color: #344054;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--beige);
+    color: var(--texto);
     min-height: 100vh;
+    padding: 25px 0;
+    display: flex;
+    justify-content: center;
 }
 
-
-/* =====================================
-   CONTENEDOR PRINCIPAL
-===================================== */
+/* MARCO */
 
 .browser-frame {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    width: 1050px;
+    max-width: 95%;
+    background: var(--crema);
+    border: 1px solid #C5B394;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(50, 40, 30, 0.16);
 }
 
+.browser-frame::before {
+    content: "";
+    display: block;
+    height: 32px;
+    background-color: #CBB794;
+    border-bottom: 1px solid #BCA987;
+    background-image:
+        radial-gradient(circle, #C9363E 6px, transparent 7px),
+        radial-gradient(circle, #FFD928 6px, transparent 7px),
+        radial-gradient(circle, #A99A82 6px, transparent 7px);
+    background-position: 12px center, 32px center, 52px center;
+    background-repeat: no-repeat;
+}
 
-/* =====================================
-   ENCABEZADO
-===================================== */
+/* ENCABEZADO */
 
 .site-header {
-    background: #ffffff;
-    padding: 15px 7%;
+    background: var(--rojo);
+    color: white;
+    padding: 20px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    gap: 25px;
+    border-bottom: 5px solid var(--amarillo);
 }
-
-
-/* LOGO */
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 15px;
+    min-width: 0;
 }
 
 .logo {
-    width: 62px;
-    height: 62px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #f4d675;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 8px;
 }
 
 .site-title {
-    font-size: 25px;
-    color: #263b5b;
-    font-weight: 750;
+    color: white;
+    font-size: 1.55rem;
+    font-weight: 700;
 }
 
 .subtitulo-logo {
-    color: #8a96a8;
-    font-size: 12px;
-    margin-top: 3px;
+    color: #FFE9D0;
+    font-size: 0.88rem;
+    margin-top: 4px;
 }
 
+/* NAVEGACIÓN */
 
-/* =====================================
-   NAVEGACIÓN
-===================================== */
+.main-nav {
+    display: block;
+}
 
 .main-nav ul {
+    list-style: none;
     display: flex;
     align-items: center;
-    gap: 12px;
-    list-style: none;
+    justify-content: center;
+    gap: 8px;
+}
+
+.main-nav li {
+    display: block;
 }
 
 .main-nav a {
+    display: block;
+    color: white;
     text-decoration: none;
-    color: #526176;
-    padding: 11px 17px;
-    border-radius: 25px;
-    font-size: 14px;
+    font-size: 0.95rem;
     font-weight: 600;
-    transition: 0.3s;
+    padding: 11px 15px;
+    border-radius: 7px;
+    background: transparent;
+    transition: background-color 0.25s, transform 0.25s;
 }
 
-.main-nav a:hover,
+.main-nav a:hover {
+    background: var(--rojo-oscuro);
+    transform: translateY(-2px);
+}
+
 .main-nav a.active {
-    background: #eaf1fb;
-    color: #315b91;
+    background: var(--rojo-oscuro);
+    box-shadow: inset 0 -3px 0 var(--amarillo);
 }
 
-
-/* =====================================
-   CONTENIDO PRINCIPAL
-===================================== */
+/* CONTENIDO */
 
 .contenido {
-    width: 86%;
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 55px 0;
-    flex: 1;
+    padding: 42px 35px;
+    background: var(--crema);
 }
 
-
-/* =====================================
-   BIENVENIDA
-===================================== */
+/* BIENVENIDA */
 
 .bienvenida {
     text-align: center;
-    margin-bottom: 42px;
+    margin-bottom: 38px;
 }
 
 .etiqueta {
     display: inline-block;
-    background: #fff1c9;
-    color: #8a681c;
-    padding: 9px 18px;
+    background: #F3E2AD;
+    color: var(--azul);
+    padding: 8px 17px;
     border-radius: 25px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 15px;
 }
 
 .titulo {
-    color: #263b5b;
-    font-size: clamp(27px, 4vw, 38px);
-    margin-bottom: 15px;
-    font-weight: 750;
+    color: var(--azul);
+    font-size: 2.15rem;
+    margin-bottom: 13px;
+    text-align: center;
 }
 
 .descripcion {
-    color: #7b8799;
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 650px;
-    margin: auto;
+    max-width: 680px;
+    margin: 0 auto;
+    color: #65594B;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: center;
 }
 
-
-/* =====================================
-   BUSCADOR
-===================================== */
+/* BUSCADOR */
 
 .busqueda {
-    background: #ffffff;
-    padding: 28px 32px;
-    border-radius: 18px;
-    margin-bottom: 40px;
-    box-shadow: 0 5px 20px rgba(40, 60, 90, 0.06);
-    border: 1px solid #edf0f5;
-}
-
-.busqueda-titulo {
-    margin-bottom: 18px;
+    background: var(--blanco);
+    padding: 23px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--rojo);
+    box-shadow: 0 3px 12px rgba(60, 45, 30, 0.07);
 }
 
 .busqueda-titulo h3 {
-    color: #263b5b;
-    font-size: 20px;
+    color: var(--azul);
+    font-size: 1.2rem;
     margin-bottom: 7px;
 }
 
 .busqueda-titulo p {
-    color: #8a96a8;
-    font-size: 14px;
+    color: #74695C;
+    font-size: 0.92rem;
+    margin-bottom: 15px;
 }
-
-
-/* CAMPO DE BÚSQUEDA */
 
 .buscador {
     display: flex;
     align-items: center;
-    background: #f5f7fb;
-    border: 2px solid #e5eaf2;
-    border-radius: 12px;
-    padding: 5px 10px 5px 15px;
-    transition: 0.3s;
-}
-
-.buscador:focus-within {
-    border-color: #7799c7;
-    box-shadow: 0 0 0 4px rgba(119, 153, 199, 0.12);
+    gap: 10px;
 }
 
 .icono-busqueda {
-    font-size: 20px;
-    margin-right: 12px;
+    font-size: 1.25rem;
 }
 
 .buscador input {
     flex: 1;
-    width: 100%;
-    min-width: 0;
-    padding: 13px 5px;
-    background: transparent;
-    border: none;
+    max-width: 430px;
+    padding: 12px 15px;
+    border: 1px solid #D6C6A8;
+    border-radius: 7px;
+    background: white;
+    color: var(--texto);
+    font-size: 0.95rem;
     outline: none;
-    color: #344054;
-    font-size: 15px;
 }
 
-.buscador input::placeholder {
-    color: #a4adba;
+.buscador input:focus {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px rgba(201, 54, 62, 0.12);
 }
 
 .buscador button {
-    background: #365d8d;
-    color: #ffffff;
+    padding: 12px 20px;
+    background: var(--azul);
+    color: white;
     border: none;
-    border-radius: 9px;
-    padding: 11px 18px;
-    font-size: 13px;
-    font-weight: 600;
+    border-radius: 7px;
     cursor: pointer;
-    transition: 0.3s;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.25s;
 }
 
 .buscador button:hover {
-    background: #24466f;
-    transform: translateY(-1px);
+    background: var(--azul-claro);
 }
-
-
-/* CONTADOR */
 
 .contador {
-    color: #8a96a8;
-    font-size: 13px;
-    margin-top: 15px;
+    margin-top: 13px;
+    color: var(--azul);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
-
-/* =====================================
-   GALERÍA DE LIBROS
-===================================== */
+/* GALERÍA */
 
 .galeria {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    gap: 25px;
 }
 
-
-/* TARJETA */
-
 .libro {
-    background: #ffffff;
-    border-radius: 17px;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    border: 1px solid #edf0f5;
-    box-shadow: 0 5px 18px rgba(40, 60, 90, 0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
+    background: var(--blanco);
+    border: 1px solid #E2D3B8;
+    border-radius: 12px;
+    padding: 17px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(60, 45, 30, 0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    min-width: 0;
 }
 
 .libro:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 13px 28px rgba(40, 60, 90, 0.13);
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(60, 45, 30, 0.13);
 }
-
 
 /* PORTADAS */
 
 .portada {
-    height: 265px;
-    background: #f0f3f8;
+    width: 100%;
+    height: 240px;
+    padding: 10px;
+    margin-bottom: 17px;
+    background: #F0E6D4;
+    border-radius: 9px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 15px;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .portada img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    border-radius: 5px;
     transition: transform 0.3s;
 }
 
@@ -298,294 +303,182 @@ body {
     transform: scale(1.04);
 }
 
-
 /* INFORMACIÓN DEL LIBRO */
 
 .info-libro {
-    padding: 21px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    flex: 1;
+    align-items: center;
+    flex-grow: 1;
 }
-
-
-/* CATEGORÍA */
 
 .categoria {
     display: inline-block;
-    background: #eaf1fb;
-    color: #426b9e;
-    padding: 6px 11px;
+    background: #F3E2AD;
+    color: var(--azul);
+    padding: 6px 13px;
     border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
-
-/* TÍTULO */
-
 .info-libro h3 {
-    font-size: 18px;
+    color: var(--azul);
+    font-size: 1.05rem;
     line-height: 1.4;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 .info-libro h3 a {
-    color: #263b5b;
+    color: var(--rojo);
     text-decoration: none;
-    transition: 0.3s;
 }
 
 .info-libro h3 a:hover {
-    color: #668fbe;
+    color: var(--azul);
+    text-decoration: underline;
 }
-
-
-/* AUTOR */
 
 .autor {
-    color: #8a96a8;
-    font-size: 14px;
-    margin-bottom: 20px;
+    color: #74695C;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
 }
 
-
-/* BOTÓN DESCARGA */
+/* DESCARGAR LIBRO */
 
 .boton-descarga {
     display: inline-block;
     margin-top: auto;
-    background: #f4d675;
-    color: #594719;
+    background: var(--rojo);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
     text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 11px 17px;
-    border-radius: 9px;
-    transition: 0.3s;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.25s, transform 0.25s;
 }
 
 .boton-descarga:hover {
-    background: #edc44b;
-    transform: translateY(-2px);
+    background: var(--rojo-oscuro);
+    transform: scale(1.03);
 }
 
-
-/* =====================================
-   SIN RESULTADOS
-===================================== */
+/* SIN RESULTADOS */
 
 .sin-resultados {
     display: none;
     text-align: center;
-    background: #ffffff;
-    padding: 55px 20px;
-    border-radius: 17px;
-    margin-top: 25px;
-    border: 1px solid #edf0f5;
+    padding: 35px 15px;
+    color: var(--azul);
 }
 
 .sin-resultados span {
-    font-size: 45px;
-    display: block;
-    margin-bottom: 15px;
+    font-size: 2.7rem;
 }
 
 .sin-resultados h3 {
-    color: #263b5b;
-    font-size: 22px;
-    margin-bottom: 10px;
+    color: var(--rojo);
+    margin: 12px 0;
 }
 
 .sin-resultados p {
-    color: #8a96a8;
-    font-size: 14px;
+    color: #74695C;
 }
 
-
-/* =====================================
-   VOLVER
-===================================== */
+/* VOLVER */
 
 .volver {
     text-align: center;
-    margin-top: 50px;
+    margin: 40px 0 10px;
 }
 
 .volver a {
     display: inline-block;
+    background: var(--azul);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 8px;
     text-decoration: none;
-    background: #365d8d;
-    color: #ffffff;
-    padding: 14px 25px;
-    border-radius: 10px;
-    font-size: 14px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: background 0.25s;
 }
 
 .volver a:hover {
-    background: #24466f;
-    transform: translateY(-3px);
+    background: var(--rojo);
 }
 
-
-/* =====================================
-   PIE DE PÁGINA
-===================================== */
+/* PIE DE PÁGINA */
 
 .site-footer {
-    background: #263b5b;
-    color: #ffffff;
+    background: var(--rojo);
+    color: white;
     text-align: center;
-    padding: 25px 15px;
-    margin-top: auto;
-}
-
-.site-footer p {
-    font-size: 13px;
-    margin-bottom: 8px;
+    padding: 23px;
+    font-size: 0.9rem;
+    border-top: 5px solid var(--amarillo);
 }
 
 .site-footer span {
-    color: #c4d0e1;
-    font-size: 12px;
+    display: inline-block;
+    margin-top: 7px;
+    color: #FFE9D0;
 }
 
+/* TABLET */
 
-/* =====================================
-   RESPONSIVE - TABLETS
-===================================== */
-
-@media (max-width: 900px) {
-
-    .contenido {
-        width: 90%;
+@media (max-width: 800px) {
+    .site-header {
+        flex-direction: column;
+        text-align: center;
     }
 
     .galeria {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
     }
-
-    .site-header {
-        padding: 15px 5%;
-    }
-
 }
 
+/* CELULAR */
 
-/* =====================================
-   RESPONSIVE - CELULARES
-===================================== */
-
-@media (max-width: 600px) {
-
-    .site-header {
-        flex-direction: column;
-        gap: 20px;
-        padding: 18px 12px;
+@media (max-width: 500px) {
+    body {
+        padding: 10px 0;
     }
 
-    .logo-container {
-        justify-content: center;
-    }
-
-    .site-title {
-        font-size: 21px;
-    }
-
-    .main-nav ul {
-        gap: 5px;
-    }
-
-    .main-nav a {
-        font-size: 12px;
-        padding: 9px 12px;
+    .browser-frame {
+        max-width: 97%;
     }
 
     .contenido {
-        width: 92%;
-        padding: 35px 0;
-    }
-
-    .bienvenida {
-        margin-bottom: 30px;
+        padding: 28px 16px;
     }
 
     .titulo {
-        font-size: 27px;
-    }
-
-    .descripcion {
-        font-size: 14px;
-    }
-
-    .busqueda {
-        padding: 20px 16px;
-    }
-
-    .busqueda-titulo h3 {
-        font-size: 18px;
-    }
-
-    .buscador {
-        padding: 5px 7px;
-    }
-
-    .buscador input {
-        font-size: 13px;
-    }
-
-    .buscador button {
-        padding: 10px 11px;
-        font-size: 12px;
+        font-size: 1.7rem;
     }
 
     .galeria {
         grid-template-columns: 1fr;
-        gap: 22px;
     }
 
-    .portada {
-        height: 280px;
+    .buscador {
+        flex-wrap: wrap;
     }
 
-    .info-libro {
-        padding: 20px;
+    .buscador input {
+        width: 100%;
+        max-width: 100%;
     }
 
-    .volver {
-        margin-top: 35px;
+    .buscador button {
+        flex: 1;
     }
 
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
-
-
-/* =====================================
-   ANIMACIÓN DE APARICIÓN
-===================================== */
-
-@media (prefers-reduced-motion: no-preference) {
-
-    .libro {
-        animation: aparecer 0.5s ease;
-    }
-
-    @keyframes aparecer {
-
-        from {
-            opacity: 0;
-            transform: translateY(15px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-    }
-
-}
+```
